@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Produit</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<h1 th:text="${produit.nom}">Produit</h1>
+<p><a th:href="@{/produits}">Retour à la liste</a></p>
+<dl>
+    <dt>Description</dt>
+    <dd th:text="${produit.description}"></dd>
+    <dt>Prix</dt>
+    <dd th:text="${produit.prix}"></dd>
+    <dt>Code Barre</dt>
+    <dd th:text="${produit.codeBarre}"></dd>
+    <dt>Date expiration</dt>
+    <dd th:text="${produit.dateExpiration}"></dd>
+    <dt>Detail</dt>
+    <dd th:text="${produit.detailProduit != null ? produit.detailProduit.fabricant : ''}"></dd>
+    <dt>Tags</dt>
+    <dd>
+        <span th:each="t : ${produit.tags}" th:text="${t.libelle} + ' '"></span>
+    </dd>
+</dl>
+</body>
+</html>
